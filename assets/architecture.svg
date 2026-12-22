@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 492" width="100%" height="100%">
+  <defs>
+    <pattern id="dot-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="0.8" fill="#27272a" />
+    </pattern>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#52525b" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" fill="#818cf8" />
+    </marker>
+  </defs>
+
+  <style>
+    .sans { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .kicker { font-size: 10px; font-weight: 600; fill: #71717a; letter-spacing: 0.08em; }
+    .h1 { font-size: 13.5px; font-weight: 600; fill: #fafafa; }
+    .h2 { font-size: 12.5px; font-weight: 600; fill: #f4f4f5; }
+    .body { font-size: 11px; font-weight: 400; fill: #a1a1aa; }
+    .code { font-size: 10.5px; font-weight: 500; fill: #d4d4d8; }
+    .tag { font-size: 10px; font-weight: 500; fill: #a1a1aa; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="900" height="492" rx="12" fill="#09090b" stroke="#27272a" stroke-width="1" />
+  <rect x="1" y="1" width="898" height="490" rx="11" fill="url(#dot-grid)" opacity="0.65" />
+
+  <!-- Header -->
+  <text x="36" y="34" class="mono kicker">PAPER-ORCHESTRA · MULTI-AGENT MANUSCRIPT FLOW &amp; SNAPSHOT STORE</text>
+  <line x1="36" y1="46" x2="864" y2="46" stroke="#18181b" stroke-width="1" />
+
+  <!-- Row 1: Contract & Workflow Engine -->
+  <g transform="translate(36, 62)">
+    <rect width="380" height="86" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <circle cx="18" cy="23" r="3.2" fill="#38bdf8" />
+    <text x="28" y="27" class="sans h2">Project Contract</text>
+    <rect x="242" y="13" width="124" height="20" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="304" y="27" class="mono tag" fill="#38bdf8" text-anchor="middle">read-only if exists</text>
+    <text x="16" y="50" class="mono code">orchestra/process.md</text>
+    <text x="16" y="68" class="sans body" fill="#71717a">Storyline, venue, build, labels, ownership &amp; limits</text>
+  </g>
+
+  <line x1="416" y1="105" x2="454" y2="105" stroke="#52525b" stroke-width="1.4" marker-end="url(#arrow-muted)" />
+
+  <g transform="translate(458, 62)">
+    <rect width="406" height="86" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <rect x="0" y="12" width="2.5" height="62" rx="1.25" fill="#818cf8" />
+    <text x="18" y="27" class="mono h2">workflow-template.js</text>
+    <rect x="272" y="13" width="120" height="20" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="332" y="27" class="mono tag" fill="#d4d4d8" text-anchor="middle">no direct FS access</text>
+    <text x="18" y="50" class="sans body">Dispatches scoped agents returning structured JSON</text>
+    <text x="18" y="68" class="sans body" fill="#71717a">History under refine/&lt;run&gt;/ · single NOT_RUN stop rule</text>
+  </g>
+
+  <!-- Connector to Atomic Store -->
+  <line x1="661" y1="148" x2="661" y2="168" stroke="#3f3f46" stroke-width="1.25" />
+  <line x1="450" y1="168" x2="661" y2="168" stroke="#3f3f46" stroke-width="1.25" />
+  <line x1="450" y1="168" x2="450" y2="188" stroke="#818cf8" stroke-width="1.4" marker-end="url(#arrow-accent)" />
+
+  <!-- Row 2: draft_store.py Engine -->
+  <g transform="translate(36, 192)">
+    <rect width="828" height="128" rx="10" fill="#18181b" stroke="#3f3f46" stroke-width="1" />
+    <rect x="0" y="12" width="2.5" height="104" rx="1.25" fill="#818cf8" />
+    <text x="20" y="29" class="mono h1">draft_store.py <tspan class="sans" fill="#a1a1aa" font-weight="400">· Atomic Snapshot, Digest &amp; Build Verification Store</tspan></text>
+    <rect x="646" y="13" width="166" height="22" rx="4" fill="#09090b" stroke="#27272a" stroke-width="1" />
+    <text x="729" y="28" class="mono tag" fill="#d4d4d8" text-anchor="middle">orchestra/snapshots/</text>
+
+    <g transform="translate(18, 46)">
+      <rect width="254" height="66" rx="6" fill="#111114" stroke="#27272a" stroke-width="1" />
+      <text x="14" y="22" class="mono h2">begin / snap / verify</text>
+      <text x="14" y="40" class="sans body">Checks live digest before edits;</text>
+      <text x="14" y="56" class="sans body" fill="#71717a">stops on draft_changed_since_tag</text>
+    </g>
+
+    <g transform="translate(287, 46)">
+      <rect width="254" height="66" rx="6" fill="#111114" stroke="#27272a" stroke-width="1" />
+      <text x="14" y="22" class="mono h2">check-input / verify-build</text>
+      <text x="14" y="40" class="sans body">Pins input digest &amp; pre/post</text>
+      <text x="14" y="56" class="sans body" fill="#71717a">inventory; flags unlisted_output</text>
+    </g>
+
+    <g transform="translate(556, 46)">
+      <rect width="254" height="66" rx="6" fill="#111114" stroke="#27272a" stroke-width="1" />
+      <text x="14" y="22" class="mono h2">restore / restore-pending</text>
+      <text x="14" y="40" class="sans body">Atomic rename with backup first;</text>
+      <text x="14" y="56" class="sans body" fill="#71717a">resumes interrupted restores</text>
+    </g>
+  </g>
+
+  <!-- Diverging Connectors to Row 3 -->
+  <line x1="450" y1="320" x2="450" y2="338" stroke="#52525b" stroke-width="1.25" />
+  <line x1="168" y1="338" x2="732" y2="338" stroke="#3f3f46" stroke-width="1.25" />
+  <line x1="168" y1="338" x2="168" y2="356" stroke="#52525b" stroke-width="1.25" marker-end="url(#arrow-muted)" />
+  <line x1="450" y1="338" x2="450" y2="356" stroke="#52525b" stroke-width="1.25" marker-end="url(#arrow-muted)" />
+  <line x1="732" y1="338" x2="732" y2="356" stroke="#52525b" stroke-width="1.25" marker-end="url(#arrow-muted)" />
+
+  <!-- Row 3: 3 Verification Gates -->
+  <g transform="translate(36, 360)">
+    <rect width="264" height="90" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <text x="16" y="24" class="mono kicker" fill="#34d399">LABEL &amp; NUMBER GATES</text>
+    <text x="16" y="44" class="sans h2">Reader Checks</text>
+    <text x="16" y="63" class="sans body">Blocks internal/unlisted labels;</text>
+    <text x="16" y="78" class="sans body" fill="#71717a">traces numbers to experimental_log</text>
+  </g>
+
+  <g transform="translate(318, 360)">
+    <rect width="264" height="90" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <text x="16" y="24" class="mono kicker" fill="#38bdf8">STORYLINE &amp; EVIDENCE</text>
+    <text x="16" y="44" class="sans h2">Storyline + Audit Gate</text>
+    <text x="16" y="63" class="sans body">Runs storyline-review skill &amp;</text>
+    <text x="16" y="78" class="sans body" fill="#71717a">rehashes deliverables against tags</text>
+  </g>
+
+  <g transform="translate(600, 360)">
+    <rect width="264" height="90" rx="8" fill="#141418" stroke="#27272a" stroke-width="1" />
+    <text x="16" y="24" class="mono kicker" fill="#fbbf24">SCORE-GATED LOOP</text>
+    <text x="16" y="44" class="sans h2">Accept / Revert Rule</text>
+    <text x="16" y="63" class="sans body">7 axes (1–4) + Overall (1–10);</text>
+    <text x="16" y="78" class="sans body" fill="#71717a">reverts on drop, blocker, or reject</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="450" y="474" class="mono kicker" text-anchor="middle">REFERENCE.MD = SINGLE SOURCE OF TRUTH · SAFE RUN TAGS · FAIL-CLOSED EVIDENCE AUDIT</text>
+</svg>

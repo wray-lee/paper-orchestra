@@ -1,0 +1,25 @@
+{
+  "name": "paper-orchestra",
+  "version": "1.0.0",
+  "description": "Write or revise a research paper in any field with the PaperOrchestra multi-agent flow, snapshot store, and score-gated refinement",
+  "bin": {
+    "paper-orchestra": "./install.js"
+  },
+  "scripts": {
+    "build": "tsc"
+  },
+  "files": [
+    "install.js",
+    "install.ts",
+    "tsconfig.json",
+    "SKILL.md",
+    "reference.md",
+    "draft_store.py",
+    "workflow-template.js"
+  ],
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  },
+  "license": "MIT"
+}
